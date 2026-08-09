@@ -614,7 +614,7 @@ footer .legal{margin-top:20px;font-size:.74rem;color:#BFAE9F}
 
        ⚠️ Este texto cubre lo que la página hace hoy: recoger nombre,
           teléfono, correo y las notas de salud que el cliente escriba,
-          y enviarlos a WhatsApp y al flujo de n8n. Si más adelante se
+          y enviarlos a WhatsApp y a la base de datos. Si más adelante se
           usan los datos para otra cosa (publicidad, listas de correo),
           hay que actualizarlo. Conviene que un abogado lo revise antes
           de darlo por definitivo.
@@ -625,7 +625,7 @@ footer .legal{margin-top:20px;font-size:.74rem;color:#BFAE9F}
       <p><strong>Responsable.</strong> Mayan Biomedical Center Spa, a cargo de Christian Reyes, con domicilio en Marina Las Palmas 1, local 27.</p>
       <p><strong>Qué datos recabamos.</strong> Únicamente los que tú nos escribes en los formularios de esta página: nombre, teléfono, correo electrónico y, si decides compartirla, información sobre tu estado de salud (molestias, embarazo, lesiones). Esa información de salud es un dato sensible y solo la pedimos para que la sesión sea segura para ti.</p>
       <p><strong>Para qué los usamos.</strong> Para contactarte, agendar y confirmar tu cita, orientarte sobre qué terapia te conviene y, si lo pediste, enviarte informes de los cursos. No los usamos para nada más.</p>
-      <p><strong>Con quién los compartimos.</strong> No vendemos ni cedemos tus datos. Al enviar el formulario, tu mensaje viaja por WhatsApp y una copia queda registrada en la herramienta de agenda que usamos para no perder tu solicitud. Nadie fuera del spa tiene acceso a ellos.</p>
+      <p><strong>Con quién los compartimos.</strong> No vendemos ni cedemos tus datos. Al enviar el formulario, tu mensaje viaja por WhatsApp y una copia queda guardada en una base de datos privada, para no perder tu solicitud si el mensaje no llega. Solo el personal del spa puede consultarla.</p>
       <p><strong>Tus derechos.</strong> Puedes pedirnos en cualquier momento que te digamos qué datos tuyos tenemos, que los corrijamos, que los borremos o que dejemos de usarlos (derechos ARCO). Escríbenos por WhatsApp al <a href="https://wa.me/5213223058485" target="_blank" rel="noopener">322 305 8485</a> y lo resolvemos.</p>
       <p><strong>Consentimiento.</strong> Al enviar cualquiera de los formularios de esta página aceptas este aviso.</p>
     </div>
@@ -781,22 +781,21 @@ var CONFIG = {
      México: 52 + 1 (móvil) + los 10 dígitos del número. */
   whatsapp: "5213223058485",
 
-  /* Webhook del flujo "Mayan Spa" en n8n.
+  /* Base de datos (Supabase, proyecto "Mi Empresa").
+     Cada solicitud se guarda en una tabla:
+       · citas          -> formulario de "Agenda tu cita"
+       · informes_curso -> formulario de "Informes del curso"
 
-     modo_prueba: true  -> usa webhook_prueba (/webhook-test/).
-       Solo recibe datos mientras presionas "Escuchar el evento de prueba"
-       en n8n, y únicamente UNA vez por cada clic.
+     Esta llave es la PUBLICABLE y está pensada para ir a la vista del
+     navegador: con ella solo se puede ESCRIBIR en esas dos tablas.
+     Leer, editar y borrar están bloqueados en la base, así que nadie
+     puede sacar la lista de clientes desde aquí. Las solicitudes se
+     consultan entrando al panel de Supabase.
 
-     modo_prueba: false -> usa webhook (/webhook/).
-       Requiere que el flujo esté guardado y Publicado (Active) en n8n.
-
-     ⚠️ Está en false porque el sitio ya está publicado para clientes
-        reales. Ponlo en true SOLO mientras haces pruebas, y regrésalo
-        a false al terminar: si se queda en true, los registros no se
-        guardan y las solicitudes se pierden. */
-  modo_prueba: false,
-  webhook:        "https://solutionsmx.app.n8n.cloud/webhook/mayan-spa",
-  webhook_prueba: "https://solutionsmx.app.n8n.cloud/webhook-test/mayan-spa",
+     ⚠️ Nunca pongas en este archivo la llave secreta (service_role):
+        esa sí da acceso completo y el archivo es público. */
+  supabase_url:   "https://sydxptndprbgfffnlmtz.supabase.co",
+  supabase_llave: "sb_publishable_uoRDxRjAKJpfd6aBs8t39A_V6AO5Wq7",
 
   direccion: "Marina Las Palmas 1 local 27, a un costado del náutico, frente a los yates"
 };
@@ -940,52 +939,41 @@ function enviarWhatsApp(texto){
   }
 }
 
-/* Envía una copia del registro a n8n.
+/* Guarda la solicitud en Supabase.
    Detalles importantes de esta función:
-   - Usa form-urlencoded en vez de JSON. Con JSON el navegador dispara una
-     petición previa (preflight OPTIONS) que el webhook de n8n no contesta,
-     y el registro se pierde sin mostrar ningún error.
-   - Usa sendBeacon primero, que está diseñado para sobrevivir cuando la
-     página salta a otra app (WhatsApp). Si no existe, cae a fetch.
-   - Nunca bloquea: si falla, el cliente igual llega por WhatsApp. */
-function registrarEnN8N(datos){
-  var url = CONFIG.modo_prueba ? CONFIG.webhook_prueba : CONFIG.webhook;
-  if (!url) return;
-
-  var cuerpo = new URLSearchParams();
-  for (var k in datos){
-    if (Object.prototype.hasOwnProperty.call(datos, k)){
-      cuerpo.append(k, datos[k] == null ? '' : String(datos[k]));
-    }
-  }
+   - "Prefer: return=minimal" es obligatorio: la llave pública no tiene
+     permiso de lectura, así que si se le pidiera a la base que devolviera
+     la fila recién creada, la petición fallaría.
+   - keepalive mantiene viva la petición aunque la página se vaya a
+     WhatsApp antes de que termine.
+   - Nunca bloquea ni muestra errores: si la base falla, el cliente igual
+     llega por WhatsApp, que es lo que no se puede perder.
+   - La hora no se manda desde aquí; la pone la base al recibir el
+     registro (columna creado_en), que es más confiable que el reloj
+     del celular del cliente. */
+function guardarSolicitud(tabla, datos){
+  if (!CONFIG.supabase_url || !CONFIG.supabase_llave) return;
 
   try {
-    if (navigator.sendBeacon){
-      var blob = new Blob([cuerpo.toString()],
-        { type: 'application/x-www-form-urlencoded;charset=UTF-8' });
-      if (navigator.sendBeacon(url, blob)) return;
-    }
-    fetch(url, {
+    fetch(CONFIG.supabase_url + '/rest/v1/' + tabla, {
       method: 'POST',
-      body: cuerpo,
-      mode: 'no-cors',
+      headers: {
+        'apikey': CONFIG.supabase_llave,
+        'Authorization': 'Bearer ' + CONFIG.supabase_llave,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify(datos),
       keepalive: true
     }).catch(function(){ /* silencioso a propósito */ });
   } catch (e) { /* silencioso a propósito */ }
 }
 
-/* Fecha y hora del navegador del cliente, con su huso horario al final,
-   para que un registro hecho desde otro país no se lea como hora local. */
-function selloDeTiempo(){
-  var d = new Date();
-  var desfase = -d.getTimezoneOffset();
-  var signo = desfase >= 0 ? '+' : '-';
-  desfase = Math.abs(desfase);
+/* Deja el teléfono en 10 dígitos limpios para que se guarde siempre igual */
+function soloDigitos(valor){ return valor.replace(/\D/g,''); }
 
-  return d.getFullYear() + '-' + dosDigitos(d.getMonth()+1) + '-' + dosDigitos(d.getDate()) +
-         ' ' + dosDigitos(d.getHours()) + ':' + dosDigitos(d.getMinutes()) +
-         ' UTC' + signo + dosDigitos(Math.floor(desfase/60)) + ':' + dosDigitos(desfase%60);
-}
+/* Convierte "" en null para no llenar la base de textos vacíos */
+function oNulo(valor){ return valor ? valor : null; }
 
 /* =========================================================
    ENVÍO: CITA
@@ -1015,16 +1003,14 @@ document.getElementById('form-cita').addEventListener('submit', function(e){
   var hora = document.getElementById('f-hora').value;
   var nota = document.getElementById('f-nota').value.trim();
 
-  registrarEnN8N({
-    tipo: 'cita',
-    fecha_solicitud: selloDeTiempo(),
+  guardarSolicitud('citas', {
     nombre: nombre,
-    telefono: tel,
+    telefono: soloDigitos(tel),
     servicio: servicio,
-    dia_solicitado: dia,
+    fecha_preferida: oNulo(valorFecha),   /* null = "el día que tengan" */
     horario: hora,
-    nota: nota,
-    origen: 'Landing'
+    nota: oNulo(nota),
+    origen: 'landing'
   });
 
   var msg =
@@ -1071,15 +1057,13 @@ document.getElementById('form-informes').addEventListener('submit', function(e){
   var exp = document.getElementById('i-experiencia').value;
   var msj = document.getElementById('i-mensaje').value.trim();
 
-  registrarEnN8N({
-    tipo: 'curso',
-    fecha_solicitud: selloDeTiempo(),
+  guardarSolicitud('informes_curso', {
     nombre: nombre,
-    telefono: tel,
+    telefono: soloDigitos(tel),
     correo: email,
     experiencia: exp,
-    pregunta: msj,
-    origen: 'Landing'
+    mensaje: oNulo(msj),
+    origen: 'landing'
   });
 
   var texto =

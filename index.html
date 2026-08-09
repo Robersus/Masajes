@@ -3,10 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mayan Biomedical Center Spa · Masajes holísticos</title>
+<title>Mayan Biomedical Center Spa · Masajes holísticos en Marina Las Palmas</title>
 <meta name="description" content="Masajes holísticos y fitoterapia en Marina Las Palmas. Relajante, tejido profundo, deportivo, drenaje linfático y más. Agenda tu cita por WhatsApp.">
 <meta name="theme-color" content="#C6A184">
 <meta name="color-scheme" content="light only">
+
+<!-- ⚙️ Si algún día se contrata un dominio propio, cambia SOLO estas tres
+     direcciones (canonical, og:url y og:image) por las del dominio nuevo. -->
+<link rel="canonical" href="https://robersus.github.io/Masajes/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mayan Biomedical Center Spa">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://robersus.github.io/Masajes/">
+<meta property="og:title" content="Mayan Biomedical Center Spa · Masajes holísticos">
+<meta property="og:description" content="Diez terapias en Marina Las Palmas, a un costado del náutico. Agenda tu cita por WhatsApp.">
+<meta property="og:image" content="https://robersus.github.io/Masajes/og-mayan.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mayan Biomedical Center Spa · Masajes holísticos">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='38' fill='%23C6A184'/%3E%3Cpath d='M100 26C64 52 38 88 38 128c0 34 27 58 62 58s62-24 62-58c0-40-26-76-62-102zm0 27c5 27 5 80 0 125-5-45-5-98 0-125z' fill='%2333241B'/%3E%3C/svg%3E">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -14,6 +32,13 @@
 /* =========================================================
    PALETA  (todos los valores son sólidos, sin transparencia,
    para que ningún navegador en modo oscuro los altere)
+
+   Contraste verificado contra WCAG AA:
+     cacao  #33241B sobre arena #C6A184 .... 6.3:1  ✔
+     cacao  #33241B sobre crema #FBF6F0 .... 13.9:1 ✔
+     blanco #FFFFFF sobre terracota #A34F26  5.7:1  ✔
+   El blanco sobre la arena da 2.4:1 y NO cumple: por eso el texto
+   del banner es cacao y no blanco.
    ========================================================= */
 :root{
   --arena:#C6A184;
@@ -25,7 +50,7 @@
   --cacao-hover:#1F140E;
   --crema:#FBF6F0;
   --blanco:#FFFFFF;
-  --terracota:#B86234;
+  --terracota:#A34F26;
   --linea:#E4D3C0;
   --max:920px;
 }
@@ -66,7 +91,12 @@ h1,h2,h3{
 
 .hoja{position:absolute;opacity:.13;pointer-events:none;color:#FFFFFF}
 
-:focus-visible{outline:2px solid #B86234;outline-offset:3px}
+:focus-visible{outline:2px solid #A34F26;outline-offset:3px}
+
+.solo-lectores{
+  position:absolute;width:1px;height:1px;overflow:hidden;
+  clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap
+}
 
 /* =========================================================
    BANNER PRINCIPAL
@@ -82,12 +112,12 @@ h1,h2,h3{
 .marca{
   font-family:'Cormorant Garamond',serif;
   font-size:clamp(2.6rem,11vw,4.2rem);
-  letter-spacing:.14em;color:#FFFFFF;line-height:1;margin:0 0 6px;
+  letter-spacing:.14em;color:#33241B;line-height:1;margin:0 0 6px;
   position:relative
 }
 .submarca{
   font-size:clamp(.82rem,3.4vw,1rem);letter-spacing:.2em;text-transform:uppercase;
-  color:#FFFFFF;margin:0 0 26px;position:relative
+  color:#33241B;margin:0 0 26px;position:relative
 }
 .terapeuta{
   font-family:'Cormorant Garamond',serif;font-style:italic;
@@ -95,11 +125,11 @@ h1,h2,h3{
 }
 .terapeuta small{
   display:block;font-family:'Jost',sans-serif;font-style:normal;font-size:.72rem;
-  letter-spacing:.28em;text-transform:uppercase;color:#5C4335;margin-top:8px
+  letter-spacing:.28em;text-transform:uppercase;color:#33241B;margin-top:8px
 }
 .lema{
   margin:30px 0 0;font-size:.85rem;letter-spacing:.32em;
-  text-transform:uppercase;color:#FFFFFF;position:relative
+  text-transform:uppercase;color:#33241B;position:relative
 }
 
 /* =========================================================
@@ -136,15 +166,22 @@ h1,h2,h3{
 /* =========================================================
    SECCIONES
    ========================================================= */
-.seccion{padding:72px 0}
+/* Solo arriba y abajo: con el atajo "padding:72px 0" se borraba el margen
+   lateral que da .wrap y las secciones quedaban pegadas al borde de la
+   pantalla (por eso #carta llevaba un parche de padding-left). */
+.seccion{padding-top:72px;padding-bottom:72px}
 .seccion-titulo{font-size:clamp(2rem,7vw,2.9rem);margin-bottom:10px;color:#33241B}
 .seccion-intro{max-width:50ch;color:#5C4335;font-size:1.12rem;margin:0 0 42px}
 
 /* =========================================================
    CARTA DE MASAJES  ·  tarjeta por servicio
-   ========================================================= */
-#carta{padding-left:14px;padding-right:30px}
 
+   👉 PARA EDITAR PRECIOS, DURACIONES O TEXTOS:
+      todo está escrito abajo en el HTML, dentro de <ul id="lista-masajes">.
+      Está en el HTML a propósito (y no generado por JavaScript) para que
+      Google y la vista previa de WhatsApp puedan leer los servicios.
+      El menú desplegable del formulario se arma solo a partir de esa lista.
+   ========================================================= */
 .carta{list-style:none;margin:0;padding:0;display:grid;gap:16px}
 
 .item{
@@ -166,7 +203,7 @@ h1,h2,h3{
 
 .puntos{
   flex:1;min-width:24px;
-  border-bottom:1px dotted #B08E70;transform:translateY(-9px)
+  border-bottom:1px dotted #9C7A5C;transform:translateY(-9px)
 }
 
 .item-precio{
@@ -190,7 +227,7 @@ h1,h2,h3{
 
 .tag-popular{
   font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;
-  background-color:#B86234;color:#FFFFFF;padding:9px 15px;border-radius:999px
+  background-color:#A34F26;color:#FFFFFF;padding:9px 15px;border-radius:999px
 }
 
 /* =========================================================
@@ -235,6 +272,15 @@ h1,h2,h3{
 }
 
 /* =========================================================
+   AVISO DE PRIVACIDAD
+   ========================================================= */
+.privacidad{background-color:#F2E4D6;border-top:1px solid #E4D3C0}
+.privacidad h2{font-size:1.7rem;margin-bottom:14px;color:#33241B}
+.privacidad p{color:#5C4335;font-size:.98rem;margin:0 0 12px;max-width:70ch}
+.privacidad p:last-child{margin-bottom:0}
+.privacidad strong{font-weight:500;color:#33241B}
+
+/* =========================================================
    PIE
    ========================================================= */
 footer{
@@ -243,6 +289,8 @@ footer{
 }
 footer .marca{font-size:1.9rem;color:#FBF6F0;letter-spacing:.16em}
 footer p{font-size:.86rem;margin:10px 0 0;color:#E8DDD3}
+footer a{color:#F2E4D6;text-decoration:underline;text-underline-offset:3px}
+footer a:hover{color:#FFFFFF}
 footer .legal{margin-top:20px;font-size:.74rem;color:#BFAE9F}
 
 /* =========================================================
@@ -277,6 +325,7 @@ footer .legal{margin-top:20px;font-size:.74rem;color:#BFAE9F}
 
 .modal h2{font-size:1.9rem;margin-bottom:4px;color:#33241B}
 .modal .sub{color:#5C4335;font-size:.95rem;margin:0 0 22px}
+.modal form{margin:0}
 
 .modal-head{position:relative;padding-right:34px}
 .cerrar{
@@ -295,15 +344,25 @@ footer .legal{margin-top:20px;font-size:.74rem;color:#BFAE9F}
   font-size:1rem;font-weight:300;color:#33241B
 }
 .campo textarea{resize:vertical;min-height:70px}
+.campo input[aria-invalid="true"],.campo textarea[aria-invalid="true"]{border-color:#B5533A}
 
 .aviso-error{
-  display:none;background-color:#FBE9E4;border:1px solid #E0A99A;
+  display:none;background-color:#FBE9E4;border:1px solid #C77B66;
   color:#8A3B24;border-radius:10px;padding:12px 14px;
   font-size:.92rem;margin-bottom:16px
 }
 .aviso-error.visible{display:block}
 
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.nota-consentimiento{
+  color:#5C4335;font-size:.8rem;line-height:1.5;
+  margin:14px 0 0;text-align:center
+}
+.nota-consentimiento a{color:#5C4335}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+}
 
 /* =========================================================
    BLINDAJE CONTRA MODO OSCURO DEL SISTEMA
@@ -314,23 +373,25 @@ footer .legal{margin-top:20px;font-size:.74rem;color:#BFAE9F}
   html,body{background-color:#FBF6F0!important;color:#33241B!important}
 
   .hero,.curso{background-color:#C6A184!important}
-  .marca,.submarca,.lema{color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF}
-  .terapeuta{color:#33241B!important;-webkit-text-fill-color:#33241B}
-  .terapeuta small{color:#5C4335!important;-webkit-text-fill-color:#5C4335}
+  .marca,.submarca,.lema,.terapeuta,.terapeuta small{
+    color:#33241B!important;-webkit-text-fill-color:#33241B
+  }
 
   .item{background-color:#F2E4D6!important;border-color:#D9BFA4!important}
   .item-nombre,.item-precio{color:#33241B!important;-webkit-text-fill-color:#33241B}
   .item-desc{color:#5C4335!important;-webkit-text-fill-color:#5C4335}
   .duracion{background-color:#FFFFFF!important;color:#5C4335!important;-webkit-text-fill-color:#5C4335}
-  .tag-popular{background-color:#B86234!important;color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF}
+  .tag-popular{background-color:#A34F26!important;color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF}
 
-  .seccion-titulo,.tarjeta h3,.modal h2{color:#33241B!important;-webkit-text-fill-color:#33241B}
-  .seccion-intro,.eyebrow,.tarjeta p,.horario li,.curso-panel p,.modal .sub,.campo label{
+  .seccion-titulo,.tarjeta h3,.modal h2,.privacidad h2{color:#33241B!important;-webkit-text-fill-color:#33241B}
+  .seccion-intro,.eyebrow,.tarjeta p,.horario li,.curso-panel p,.modal .sub,.campo label,
+  .privacidad p,.nota-consentimiento{
     color:#5C4335!important;-webkit-text-fill-color:#5C4335
   }
 
   .curso-panel,.modal-caja{background-color:#FBF6F0!important}
   .tarjeta{background-color:#FFFFFF!important}
+  .privacidad{background-color:#F2E4D6!important}
 
   .campo input,.campo select,.campo textarea{
     background-color:#FFFFFF!important;color:#33241B!important;-webkit-text-fill-color:#33241B
@@ -343,6 +404,7 @@ footer .legal{margin-top:20px;font-size:.74rem;color:#BFAE9F}
 
   footer{background-color:#33241B!important}
   footer p{color:#E8DDD3!important;-webkit-text-fill-color:#E8DDD3}
+  footer a{color:#F2E4D6!important;-webkit-text-fill-color:#F2E4D6}
   footer .marca{color:#FBF6F0!important;-webkit-text-fill-color:#FBF6F0}
   footer .legal{color:#BFAE9F!important;-webkit-text-fill-color:#BFAE9F}
 }
@@ -350,11 +412,18 @@ footer .legal{margin-top:20px;font-size:.74rem;color:#BFAE9F}
 </head>
 <body>
 
+<!-- Hoja decorativa, definida una sola vez y reutilizada con <use> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="icono-hoja" viewBox="0 0 200 200">
+    <path fill="currentColor" d="M100 10C60 40 30 80 30 125c0 38 30 65 70 65s70-27 70-65C170 80 140 40 100 10zm0 30c6 30 6 90 0 140-6-50-6-110 0-140z"/>
+  </symbol>
+</svg>
+
 <header class="hero">
-  <svg class="hoja" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><path d="M100 10C60 40 30 80 30 125c0 38 30 65 70 65s70-27 70-65C170 80 140 40 100 10zm0 30c6 30 6 90 0 140-6-50-6-110 0-140z"/></svg>
-  <svg class="hoja b" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><path d="M100 10C60 40 30 80 30 125c0 38 30 65 70 65s70-27 70-65C170 80 140 40 100 10zm0 30c6 30 6 90 0 140-6-50-6-110 0-140z"/></svg>
+  <svg class="hoja" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#icono-hoja"/></svg>
+  <svg class="hoja b" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#icono-hoja"/></svg>
   <div class="wrap">
-    <h1 class="marca">MAYAN</h1>
+    <h1 class="marca">MAYAN<span class="solo-lectores"> Biomedical Center Spa · Masajes holísticos en Marina Las Palmas</span></h1>
     <p class="submarca">Biomedical Center Spa</p>
     <p class="terapeuta">Christian Reyes<small>Fitoterapeuta</small></p>
     <p class="lema">Masajes holísticos</p>
@@ -367,17 +436,153 @@ footer .legal{margin-top:20px;font-size:.74rem;color:#BFAE9F}
     <p class="eyebrow">Carta de masajes</p>
     <h2 class="seccion-titulo">Diez terapias, un mismo objetivo</h2>
     <p class="seccion-intro">Cada sesión se ajusta a lo que tu cuerpo necesita ese día. Si no sabes cuál elegir, escríbenos y te orientamos antes de reservar.</p>
-    <ul class="carta" id="lista-masajes"></ul>
+
+    <ul class="carta" id="lista-masajes">
+
+      <li class="item">
+        <div class="item-fila">
+          <span class="item-nombre">Relajante</span>
+          <span class="puntos"></span>
+          <span class="item-precio">$600</span>
+        </div>
+        <p class="item-desc">Maniobras suaves y continuas para bajar el ritmo, soltar tensión y dormir mejor.</p>
+        <div class="item-pie">
+          <span class="duracion">60 min</span>
+          <span class="tag-popular">Más pedido</span>
+          <button type="button" class="btn-mini" data-abrir data-servicio="Relajante">Agendar</button>
+        </div>
+      </li>
+
+      <li class="item">
+        <div class="item-fila">
+          <span class="item-nombre">Tejido profundo</span>
+          <span class="puntos"></span>
+          <span class="item-precio">$750</span>
+        </div>
+        <p class="item-desc">Presión firme en capas musculares profundas. Para contracturas viejas y cargas de trabajo.</p>
+        <div class="item-pie">
+          <span class="duracion">60 min</span>
+          <span class="tag-popular">Más pedido</span>
+          <button type="button" class="btn-mini" data-abrir data-servicio="Tejido profundo">Agendar</button>
+        </div>
+      </li>
+
+      <li class="item">
+        <div class="item-fila">
+          <span class="item-nombre">Deportivo</span>
+          <span class="puntos"></span>
+          <span class="item-precio">$750</span>
+        </div>
+        <p class="item-desc">Antes o después del entrenamiento: activa, previene lesiones y acelera la recuperación.</p>
+        <div class="item-pie">
+          <span class="duracion">60 min</span>
+          <button type="button" class="btn-mini" data-abrir data-servicio="Deportivo">Agendar</button>
+        </div>
+      </li>
+
+      <li class="item">
+        <div class="item-fila">
+          <span class="item-nombre">Drenaje linfático</span>
+          <span class="puntos"></span>
+          <span class="item-precio">$800</span>
+        </div>
+        <p class="item-desc">Toque ligero y rítmico que ayuda a desinflamar, reducir retención de líquidos y pesadez.</p>
+        <div class="item-pie">
+          <span class="duracion">60 min</span>
+          <span class="tag-popular">Más pedido</span>
+          <button type="button" class="btn-mini" data-abrir data-servicio="Drenaje linfático">Agendar</button>
+        </div>
+      </li>
+
+      <li class="item">
+        <div class="item-fila">
+          <span class="item-nombre">Descontracturante</span>
+          <span class="puntos"></span>
+          <span class="item-precio">$750</span>
+        </div>
+        <p class="item-desc">Trabajo puntual en cuello, hombros y espalda alta. El favorito de quien vive en la computadora.</p>
+        <div class="item-pie">
+          <span class="duracion">60 min</span>
+          <button type="button" class="btn-mini" data-abrir data-servicio="Descontracturante">Agendar</button>
+        </div>
+      </li>
+
+      <li class="item">
+        <div class="item-fila">
+          <span class="item-nombre">Piedras calientes</span>
+          <span class="puntos"></span>
+          <span class="item-precio">$850</span>
+        </div>
+        <p class="item-desc">Calor mineral sostenido que relaja el músculo antes de trabajarlo. Muy reconfortante.</p>
+        <div class="item-pie">
+          <span class="duracion">75 min</span>
+          <button type="button" class="btn-mini" data-abrir data-servicio="Piedras calientes">Agendar</button>
+        </div>
+      </li>
+
+      <li class="item">
+        <div class="item-fila">
+          <span class="item-nombre">Aromaterapia</span>
+          <span class="puntos"></span>
+          <span class="item-precio">$700</span>
+        </div>
+        <p class="item-desc">Masaje relajante con aceites esenciales seleccionados según lo que quieras equilibrar.</p>
+        <div class="item-pie">
+          <span class="duracion">60 min</span>
+          <button type="button" class="btn-mini" data-abrir data-servicio="Aromaterapia">Agendar</button>
+        </div>
+      </li>
+
+      <li class="item">
+        <div class="item-fila">
+          <span class="item-nombre">Reflexología podal</span>
+          <span class="puntos"></span>
+          <span class="item-precio">$500</span>
+        </div>
+        <p class="item-desc">Presión en puntos del pie para aliviar cansancio general y mejorar el descanso.</p>
+        <div class="item-pie">
+          <span class="duracion">45 min</span>
+          <button type="button" class="btn-mini" data-abrir data-servicio="Reflexología podal">Agendar</button>
+        </div>
+      </li>
+
+      <li class="item">
+        <div class="item-fila">
+          <span class="item-nombre">Prenatal</span>
+          <span class="puntos"></span>
+          <span class="item-precio">$700</span>
+        </div>
+        <p class="item-desc">Posición lateral y presión adaptada. A partir del segundo trimestre, con embarazo sin riesgo.</p>
+        <div class="item-pie">
+          <span class="duracion">60 min</span>
+          <button type="button" class="btn-mini" data-abrir data-servicio="Prenatal">Agendar</button>
+        </div>
+      </li>
+
+      <li class="item">
+        <div class="item-fila">
+          <span class="item-nombre">Craneofacial</span>
+          <span class="puntos"></span>
+          <span class="item-precio">$550</span>
+        </div>
+        <p class="item-desc">Cabeza, rostro y cuello. Indicado para dolor de cabeza por tensión y estrés acumulado.</p>
+        <div class="item-pie">
+          <span class="duracion">45 min</span>
+          <button type="button" class="btn-mini" data-abrir data-servicio="Craneofacial">Agendar</button>
+        </div>
+      </li>
+
+    </ul>
   </section>
 
   <section class="seccion curso" id="curso">
-    <svg class="hoja" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><path d="M100 10C60 40 30 80 30 125c0 38 30 65 70 65s70-27 70-65C170 80 140 40 100 10zm0 30c6 30 6 90 0 140-6-50-6-110 0-140z"/></svg>
+    <svg class="hoja" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#icono-hoja"/></svg>
     <div class="wrap">
       <div class="curso-panel">
         <h2 class="seccion-titulo">Cursos</h2>
         <p>Formación en masaje impartida por Christian Reyes, fitoterapeuta. Grupos reducidos, práctica desde la primera sesión y material incluido. Sirve tanto para empezar desde cero como para sumar técnica a lo que ya haces.</p>
         <p>Las fechas y los cupos se abren por generación. Déjanos tus datos y te avisamos del próximo inicio con temario e inversión.</p>
-        <button class="btn btn-primario" id="abrir-informes" style="margin-top:22px">Pedir informes</button>
+        <button type="button" class="btn btn-primario" id="abrir-informes" style="margin-top:22px">Pedir informes</button>
       </div>
     </div>
   </section>
@@ -389,7 +594,7 @@ footer .legal{margin-top:20px;font-size:.74rem;color:#BFAE9F}
     <div class="ubicacion-grid">
       <div class="tarjeta">
         <h3>Marina Las Palmas 1, local 27</h3>
-        <p>A un costado de náutico, frente a los yates.</p>
+        <p>A un costado del náutico, frente a los yates.</p>
         <p style="margin-top:18px"><a class="btn-claro" id="link-mapa" href="#" target="_blank" rel="noopener">Abrir en Google Maps</a></p>
       </div>
       <div class="tarjeta">
@@ -404,59 +609,86 @@ footer .legal{margin-top:20px;font-size:.74rem;color:#BFAE9F}
     </div>
   </section>
 
+  <!-- =========================================================
+       AVISO DE PRIVACIDAD (versión corta, art. 17 LFPDPPP)
+
+       ⚠️ Este texto cubre lo que la página hace hoy: recoger nombre,
+          teléfono, correo y las notas de salud que el cliente escriba,
+          y enviarlos a WhatsApp y al flujo de n8n. Si más adelante se
+          usan los datos para otra cosa (publicidad, listas de correo),
+          hay que actualizarlo. Conviene que un abogado lo revise antes
+          de darlo por definitivo.
+       ========================================================= -->
+  <section class="seccion privacidad" id="privacidad">
+    <div class="wrap">
+      <h2>Aviso de privacidad</h2>
+      <p><strong>Responsable.</strong> Mayan Biomedical Center Spa, a cargo de Christian Reyes, con domicilio en Marina Las Palmas 1, local 27.</p>
+      <p><strong>Qué datos recabamos.</strong> Únicamente los que tú nos escribes en los formularios de esta página: nombre, teléfono, correo electrónico y, si decides compartirla, información sobre tu estado de salud (molestias, embarazo, lesiones). Esa información de salud es un dato sensible y solo la pedimos para que la sesión sea segura para ti.</p>
+      <p><strong>Para qué los usamos.</strong> Para contactarte, agendar y confirmar tu cita, orientarte sobre qué terapia te conviene y, si lo pediste, enviarte informes de los cursos. No los usamos para nada más.</p>
+      <p><strong>Con quién los compartimos.</strong> No vendemos ni cedemos tus datos. Al enviar el formulario, tu mensaje viaja por WhatsApp y una copia queda registrada en la herramienta de agenda que usamos para no perder tu solicitud. Nadie fuera del spa tiene acceso a ellos.</p>
+      <p><strong>Tus derechos.</strong> Puedes pedirnos en cualquier momento que te digamos qué datos tuyos tenemos, que los corrijamos, que los borremos o que dejemos de usarlos (derechos ARCO). Escríbenos por WhatsApp al <a href="https://wa.me/5213223058485" target="_blank" rel="noopener">322 305 8485</a> y lo resolvemos.</p>
+      <p><strong>Consentimiento.</strong> Al enviar cualquiera de los formularios de esta página aceptas este aviso.</p>
+    </div>
+  </section>
+
 </main>
 
 <footer>
   <div class="wrap">
     <p class="marca">MAYAN</p>
     <p>Biomedical Center Spa · Christian Reyes, Fitoterapeuta</p>
-    <p>Marina Las Palmas 1, local 27</p>
+    <p><a id="link-mapa-pie" href="#" target="_blank" rel="noopener">Marina Las Palmas 1, local 27</a></p>
+    <p><a href="tel:+523223058485">322 305 8485</a> · <a href="https://wa.me/5213223058485" target="_blank" rel="noopener">WhatsApp</a></p>
+    <p><a href="#privacidad">Aviso de privacidad</a></p>
     <p class="legal">Los masajes son terapias de bienestar y no sustituyen atención médica.</p>
   </div>
 </footer>
 
 <div class="flotante">
-  <button class="btn btn-primario" data-abrir>Agendar por WhatsApp</button>
+  <button type="button" class="btn btn-primario" data-abrir>Agendar por WhatsApp</button>
 </div>
 
 <!-- ===== MODAL: AGENDAR CITA ===== -->
 <div class="modal" id="modal-cita" role="dialog" aria-modal="true" aria-labelledby="titulo-cita">
   <div class="modal-caja">
     <div class="modal-head">
-      <button class="cerrar" data-cerrar="modal-cita" aria-label="Cerrar">&times;</button>
+      <button type="button" class="cerrar" data-cerrar aria-label="Cerrar">&times;</button>
       <h2 id="titulo-cita">Agenda tu cita</h2>
       <p class="sub">Llena los datos y se abre WhatsApp con tu mensaje listo para enviar.</p>
     </div>
-    <div class="aviso-error" id="error-cita"></div>
-    <div class="campo">
-      <label for="f-nombre">Tu nombre</label>
-      <input id="f-nombre" type="text" placeholder="Ana Martínez" autocomplete="name">
-    </div>
-    <div class="campo">
-      <label for="f-tel">Tu teléfono</label>
-      <input id="f-tel" type="tel" placeholder="10 dígitos" autocomplete="tel">
-    </div>
-    <div class="campo">
-      <label for="f-servicio">Servicio</label>
-      <select id="f-servicio"></select>
-    </div>
-    <div class="campo">
-      <label for="f-fecha">Día que prefieres</label>
-      <input id="f-fecha" type="date">
-    </div>
-    <div class="campo">
-      <label for="f-hora">Horario que prefieres</label>
-      <select id="f-hora">
-        <option>Mañana (9:00 – 12:00)</option>
-        <option>Mediodía (12:00 – 15:00)</option>
-        <option>Tarde (15:00 – 19:00)</option>
-      </select>
-    </div>
-    <div class="campo">
-      <label for="f-nota">Algo que debamos saber (opcional)</label>
-      <textarea id="f-nota" placeholder="Molestia en zona lumbar, primera vez, embarazo…"></textarea>
-    </div>
-    <button class="btn btn-primario" id="enviar-cita" style="width:100%">Enviar por WhatsApp</button>
+    <form id="form-cita" novalidate>
+      <div class="aviso-error" id="error-cita" role="alert"></div>
+      <div class="campo">
+        <label for="f-nombre">Tu nombre</label>
+        <input id="f-nombre" name="nombre" type="text" placeholder="Ana Martínez" autocomplete="name" required>
+      </div>
+      <div class="campo">
+        <label for="f-tel">Tu teléfono</label>
+        <input id="f-tel" name="telefono" type="tel" inputmode="numeric" placeholder="10 dígitos" autocomplete="tel" required>
+      </div>
+      <div class="campo">
+        <label for="f-servicio">Servicio</label>
+        <select id="f-servicio" name="servicio"></select>
+      </div>
+      <div class="campo">
+        <label for="f-fecha">Día que prefieres</label>
+        <input id="f-fecha" name="fecha" type="date">
+      </div>
+      <div class="campo">
+        <label for="f-hora">Horario que prefieres</label>
+        <select id="f-hora" name="hora">
+          <option>Mañana (9:00 – 12:00)</option>
+          <option>Mediodía (12:00 – 15:00)</option>
+          <option>Tarde (15:00 – 19:00)</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="f-nota">Algo que debamos saber (opcional)</label>
+        <textarea id="f-nota" name="nota" placeholder="Molestia en zona lumbar, primera vez, embarazo…"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primario" style="width:100%">Enviar por WhatsApp</button>
+      <p class="nota-consentimiento">Al enviar aceptas que usemos tus datos para contactarte y agendar tu cita. Puedes leer el <a href="#privacidad" data-cerrar>aviso de privacidad</a>.</p>
+    </form>
   </div>
 </div>
 
@@ -464,43 +696,85 @@ footer .legal{margin-top:20px;font-size:.74rem;color:#BFAE9F}
 <div class="modal" id="modal-informes" role="dialog" aria-modal="true" aria-labelledby="titulo-informes">
   <div class="modal-caja">
     <div class="modal-head">
-      <button class="cerrar" data-cerrar="modal-informes" aria-label="Cerrar">&times;</button>
+      <button type="button" class="cerrar" data-cerrar aria-label="Cerrar">&times;</button>
       <h2 id="titulo-informes">Informes del curso</h2>
       <p class="sub">Déjanos tus datos y te enviamos temario, fechas e inversión.</p>
     </div>
-    <div class="aviso-error" id="error-informes"></div>
-    <div class="campo">
-      <label for="i-nombre">Nombre completo</label>
-      <input id="i-nombre" type="text" placeholder="Ana Martínez" autocomplete="name">
-    </div>
-    <div class="campo">
-      <label for="i-tel">Teléfono</label>
-      <input id="i-tel" type="tel" placeholder="10 dígitos" autocomplete="tel">
-    </div>
-    <div class="campo">
-      <label for="i-email">Correo electrónico</label>
-      <input id="i-email" type="email" placeholder="nombre@correo.com" autocomplete="email">
-    </div>
-    <div class="campo">
-      <label for="i-experiencia">¿Tienes experiencia previa?</label>
-      <select id="i-experiencia">
-        <option>Ninguna, empiezo desde cero</option>
-        <option>Algo de práctica, sin certificación</option>
-        <option>Ya trabajo dando masaje</option>
-      </select>
-    </div>
-    <div class="campo">
-      <label for="i-mensaje">¿Qué te gustaría saber? (opcional)</label>
-      <textarea id="i-mensaje" placeholder="Fechas, costo, si entregan certificado…"></textarea>
-    </div>
-    <button class="btn btn-primario" id="enviar-informes" style="width:100%">Enviar mis datos</button>
-    <p class="sub" style="margin:14px 0 0;text-align:center;font-size:.82rem">Se abre WhatsApp con tu solicitud lista para enviar.</p>
+    <form id="form-informes" novalidate>
+      <div class="aviso-error" id="error-informes" role="alert"></div>
+      <div class="campo">
+        <label for="i-nombre">Nombre completo</label>
+        <input id="i-nombre" name="nombre" type="text" placeholder="Ana Martínez" autocomplete="name" required>
+      </div>
+      <div class="campo">
+        <label for="i-tel">Teléfono</label>
+        <input id="i-tel" name="telefono" type="tel" inputmode="numeric" placeholder="10 dígitos" autocomplete="tel" required>
+      </div>
+      <div class="campo">
+        <label for="i-email">Correo electrónico</label>
+        <input id="i-email" name="correo" type="email" placeholder="nombre@correo.com" autocomplete="email" required>
+      </div>
+      <div class="campo">
+        <label for="i-experiencia">¿Tienes experiencia previa?</label>
+        <select id="i-experiencia" name="experiencia">
+          <option>Ninguna, empiezo desde cero</option>
+          <option>Algo de práctica, sin certificación</option>
+          <option>Ya trabajo dando masaje</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="i-mensaje">¿Qué te gustaría saber? (opcional)</label>
+        <textarea id="i-mensaje" name="mensaje" placeholder="Fechas, costo, si entregan certificado…"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primario" style="width:100%">Enviar mis datos</button>
+      <p class="nota-consentimiento">Se abre WhatsApp con tu solicitud lista para enviar. Al enviar aceptas que usemos tus datos para darte informes del curso; puedes leer el <a href="#privacidad" data-cerrar>aviso de privacidad</a>.</p>
+    </form>
   </div>
 </div>
+
+<!-- Ficha del negocio para Google (horario, dirección y teléfono).
+     ⚠️ Verifica ciudad y estado antes de dejarlo publicado. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "DaySpa",
+  "name": "Mayan Biomedical Center Spa",
+  "description": "Masajes holísticos y fitoterapia en Marina Las Palmas. Relajante, tejido profundo, deportivo, drenaje linfático y más.",
+  "url": "https://robersus.github.io/Masajes/",
+  "image": "https://robersus.github.io/Masajes/og-mayan.png",
+  "telephone": "+523223058485",
+  "priceRange": "$$",
+  "currenciesAccepted": "MXN",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Marina Las Palmas 1, local 27",
+    "addressLocality": "Puerto Vallarta",
+    "addressRegion": "Jalisco",
+    "addressCountry": "MX"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+      "opens": "09:00",
+      "closes": "19:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Saturday",
+      "opens": "09:00",
+      "closes": "15:00"
+    }
+  ]
+}
+</script>
 
 <script>
 /* =========================================================
    CONFIG — lo único que necesitas editar
+
+   (Los precios, duraciones y descripciones de los masajes ya NO
+    están aquí: viven en el HTML, dentro de <ul id="lista-masajes">.)
    ========================================================= */
 var CONFIG = {
   /* Formato internacional, sin + ni espacios.
@@ -516,118 +790,53 @@ var CONFIG = {
      modo_prueba: false -> usa webhook (/webhook/).
        Requiere que el flujo esté guardado y Publicado (Active) en n8n.
 
-     ⚠️ Antes de publicar el sitio para clientes reales, pon modo_prueba
-        en false. Si se queda en true, los registros no se guardan. */
-  modo_prueba: true,
+     ⚠️ Está en false porque el sitio ya está publicado para clientes
+        reales. Ponlo en true SOLO mientras haces pruebas, y regrésalo
+        a false al terminar: si se queda en true, los registros no se
+        guardan y las solicitudes se pierden. */
+  modo_prueba: false,
   webhook:        "https://solutionsmx.app.n8n.cloud/webhook/mayan-spa",
   webhook_prueba: "https://solutionsmx.app.n8n.cloud/webhook-test/mayan-spa",
 
-  moneda: "$",
-  direccion: "Marina Las Palmas 1 local 27, a un costado de nautico, frente a los yates",
-
-  /* Deja precio en "" si prefieres no publicarlo: aparecerá "Consultar" */
-  masajes: [
-    { nombre:"Relajante",          precio:600, min:60, popular:true,
-      desc:"Maniobras suaves y continuas para bajar el ritmo, soltar tensión y dormir mejor." },
-    { nombre:"Tejido profundo",    precio:750, min:60, popular:true,
-      desc:"Presión firme en capas musculares profundas. Para contracturas viejas y cargas de trabajo." },
-    { nombre:"Deportivo",          precio:750, min:60, popular:false,
-      desc:"Antes o después del entrenamiento: activa, previene lesiones y acelera la recuperación." },
-    { nombre:"Drenaje linfático",  precio:800, min:60, popular:true,
-      desc:"Toque ligero y rítmico que ayuda a desinflamar, reducir retención de líquidos y pesadez." },
-    { nombre:"Descontracturante",  precio:750, min:60, popular:false,
-      desc:"Trabajo puntual en cuello, hombros y espalda alta. El favorito de quien vive en la computadora." },
-    { nombre:"Piedras calientes",  precio:850, min:75, popular:false,
-      desc:"Calor mineral sostenido que relaja el músculo antes de trabajarlo. Muy reconfortante." },
-    { nombre:"Aromaterapia",       precio:700, min:60, popular:false,
-      desc:"Masaje relajante con aceites esenciales seleccionados según lo que quieras equilibrar." },
-    { nombre:"Reflexología podal", precio:500, min:45, popular:false,
-      desc:"Presión en puntos del pie para aliviar cansancio general y mejorar el descanso." },
-    { nombre:"Prenatal",           precio:700, min:60, popular:false,
-      desc:"Posición lateral y presión adaptada. A partir del segundo trimestre, con embarazo sin riesgo." },
-    { nombre:"Craneofacial",       precio:550, min:45, popular:false,
-      desc:"Cabeza, rostro y cuello. Indicado para dolor de cabeza por tensión y estrés acumulado." }
-  ]
+  direccion: "Marina Las Palmas 1 local 27, a un costado del náutico, frente a los yates"
 };
 
 /* =========================================================
-   CARTA DE MASAJES
+   MENÚ DE SERVICIOS DEL FORMULARIO
+   Se arma leyendo la carta que ya está en el HTML, para no tener
+   la lista de masajes escrita dos veces.
    ========================================================= */
-(function construirCarta(){
-  var lista = document.getElementById('lista-masajes');
+(function llenarServicios(){
   var selector = document.getElementById('f-servicio');
+  var botones  = document.querySelectorAll('#lista-masajes [data-servicio]');
 
-  CONFIG.masajes.forEach(function(m){
-    var precio = m.precio ? CONFIG.moneda + m.precio : 'Consultar';
-
-    var li = document.createElement('li');
-    li.className = 'item';
-
-    var fila = document.createElement('div');
-    fila.className = 'item-fila';
-
-    var nombre = document.createElement('span');
-    nombre.className = 'item-nombre';
-    nombre.textContent = m.nombre;
-
-    var puntos = document.createElement('span');
-    puntos.className = 'puntos';
-
-    var precioEl = document.createElement('span');
-    precioEl.className = 'item-precio';
-    precioEl.textContent = precio;
-
-    fila.appendChild(nombre);
-    fila.appendChild(puntos);
-    fila.appendChild(precioEl);
-
-    var desc = document.createElement('p');
-    desc.className = 'item-desc';
-    desc.textContent = m.desc;
-
-    var pie = document.createElement('div');
-    pie.className = 'item-pie';
-
-    var dur = document.createElement('span');
-    dur.className = 'duracion';
-    dur.textContent = m.min + ' min';
-    pie.appendChild(dur);
-
-    if (m.popular){
-      var tag = document.createElement('span');
-      tag.className = 'tag-popular';
-      tag.textContent = 'Más pedido';
-      pie.appendChild(tag);
-    }
-
-    var boton = document.createElement('button');
-    boton.className = 'btn-mini';
-    boton.setAttribute('data-abrir','');
-    boton.setAttribute('data-servicio', m.nombre);
-    boton.textContent = 'Agendar';
-    pie.appendChild(boton);
-
-    li.appendChild(fila);
-    li.appendChild(desc);
-    li.appendChild(pie);
-    lista.appendChild(li);
-
-    selector.add(new Option(m.nombre, m.nombre));
-  });
-
+  for (var i = 0; i < botones.length; i++){
+    var nombre = botones[i].getAttribute('data-servicio');
+    selector.add(new Option(nombre, nombre));
+  }
   selector.add(new Option('No estoy seguro, quiero orientación','No estoy seguro, quiero orientación'));
 })();
 
 /* =========================================================
    MAPA
    ========================================================= */
-document.getElementById('link-mapa').href =
-  'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(CONFIG.direccion);
+(function ponerMapa(){
+  var url = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(CONFIG.direccion);
+  document.getElementById('link-mapa').href = url;
+  document.getElementById('link-mapa-pie').href = url;
+})();
 
 /* =========================================================
    MODALES
+   Guardan el foco dentro de la ventana mientras está abierta y lo
+   devuelven al botón que la abrió, para quien navega con teclado.
    ========================================================= */
+var FOCEABLES = 'a[href],button:not([disabled]),input:not([disabled]),' +
+                'select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+var focoPrevio = null;
+
 function abrirModal(id, foco){
+  focoPrevio = document.activeElement;
   document.getElementById(id).classList.add('abierto');
   document.body.style.overflow = 'hidden';
   if (foco) setTimeout(function(){ document.getElementById(foco).focus(); }, 120);
@@ -635,16 +844,25 @@ function abrirModal(id, foco){
 
 function cerrarModales(){
   var abiertos = document.querySelectorAll('.modal.abierto');
+  if (!abiertos.length) return;
   for (var i = 0; i < abiertos.length; i++) abiertos[i].classList.remove('abierto');
   document.body.style.overflow = '';
+  if (focoPrevio && document.contains(focoPrevio)){
+    /* preventScroll evita que el navegador salte al botón justo cuando el
+       enlace del aviso de privacidad está llevando a otra parte de la página. */
+    try { focoPrevio.focus({ preventScroll:true }); } catch (e) { focoPrevio.focus(); }
+  }
+  focoPrevio = null;
 }
 
 document.addEventListener('click', function(e){
   var abrir = e.target.closest('[data-abrir]');
   if (abrir){
-    if (abrir.getAttribute('data-servicio')){
-      document.getElementById('f-servicio').value = abrir.getAttribute('data-servicio');
-    }
+    var selector = document.getElementById('f-servicio');
+    /* Si vino del botón de un masaje, preselecciona ese servicio.
+       Si vino del botón flotante, vuelve al principio de la lista para
+       no arrastrar la elección de una visita anterior. */
+    selector.value = abrir.getAttribute('data-servicio') || selector.options[0].value;
     abrirModal('modal-cita','f-nombre');
     return;
   }
@@ -658,20 +876,68 @@ document.addEventListener('click', function(e){
 });
 
 document.addEventListener('keydown', function(e){
-  if (e.key === 'Escape') cerrarModales();
+  if (e.key === 'Escape'){ cerrarModales(); return; }
+  if (e.key !== 'Tab') return;
+
+  var modal = document.querySelector('.modal.abierto');
+  if (!modal) return;
+
+  var focos = modal.querySelectorAll(FOCEABLES);
+  if (!focos.length) return;
+
+  var primero = focos[0];
+  var ultimo  = focos[focos.length - 1];
+
+  if (e.shiftKey && document.activeElement === primero){
+    e.preventDefault(); ultimo.focus();
+  } else if (!e.shiftKey && document.activeElement === ultimo){
+    e.preventDefault(); primero.focus();
+  }
 });
 
-/* Fecha mínima: hoy */
-document.getElementById('f-fecha').min = new Date().toISOString().split('T')[0];
+/* Fecha mínima: hoy.
+   Se arma con la fecha local y no con toISOString(), que devuelve UTC:
+   en México (UTC-6) a partir de las 18:00 el UTC ya es el día siguiente
+   y el cliente se quedaba sin poder elegir el día en curso. */
+(function fechaMinima(){
+  var h = new Date();
+  document.getElementById('f-fecha').min =
+    h.getFullYear() + '-' + dosDigitos(h.getMonth() + 1) + '-' + dosDigitos(h.getDate());
+})();
 
-function mostrarError(id, texto){
+function dosDigitos(n){ return (n < 10 ? '0' : '') + n; }
+
+function mostrarError(id, texto, campoId){
   var caja = document.getElementById(id);
   caja.textContent = texto;
   caja.classList.add('visible');
+  if (campoId){
+    var campo = document.getElementById(campoId);
+    campo.setAttribute('aria-invalid','true');
+    campo.focus();
+  }
 }
 
+function limpiarErrores(formulario, idAviso){
+  document.getElementById(idAviso).classList.remove('visible');
+  var campos = formulario.querySelectorAll('[aria-invalid]');
+  for (var i = 0; i < campos.length; i++) campos[i].removeAttribute('aria-invalid');
+}
+
+/* 10 dígitos, ignorando espacios, guiones y paréntesis */
+function telefonoValido(valor){ return valor.replace(/\D/g,'').length === 10; }
+function correoValido(valor){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(valor); }
+
 function enviarWhatsApp(texto){
-  window.open('https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(texto), '_blank');
+  var url = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(texto);
+  var ventana = window.open(url, '_blank');
+  if (ventana){
+    try { ventana.opener = null; } catch (e) { /* algunos navegadores no lo permiten */ }
+  } else {
+    /* Si el navegador bloqueó la ventana emergente, navegamos en la misma
+       pestaña para que el cliente no se quede sin enviar el mensaje. */
+    window.location.href = url;
+  }
 }
 
 /* Envía una copia del registro a n8n.
@@ -708,23 +974,35 @@ function registrarEnN8N(datos){
   } catch (e) { /* silencioso a propósito */ }
 }
 
+/* Fecha y hora del navegador del cliente, con su huso horario al final,
+   para que un registro hecho desde otro país no se lea como hora local. */
 function selloDeTiempo(){
   var d = new Date();
-  function dosDigitos(n){ return (n < 10 ? '0' : '') + n; }
+  var desfase = -d.getTimezoneOffset();
+  var signo = desfase >= 0 ? '+' : '-';
+  desfase = Math.abs(desfase);
+
   return d.getFullYear() + '-' + dosDigitos(d.getMonth()+1) + '-' + dosDigitos(d.getDate()) +
-         ' ' + dosDigitos(d.getHours()) + ':' + dosDigitos(d.getMinutes());
+         ' ' + dosDigitos(d.getHours()) + ':' + dosDigitos(d.getMinutes()) +
+         ' UTC' + signo + dosDigitos(Math.floor(desfase/60)) + ':' + dosDigitos(desfase%60);
 }
 
 /* =========================================================
    ENVÍO: CITA
    ========================================================= */
-document.getElementById('enviar-cita').addEventListener('click', function(){
+document.getElementById('form-cita').addEventListener('submit', function(e){
+  e.preventDefault();
+  limpiarErrores(this, 'error-cita');
+
   var nombre = document.getElementById('f-nombre').value.trim();
   var tel    = document.getElementById('f-tel').value.trim();
-  document.getElementById('error-cita').classList.remove('visible');
 
-  if (!nombre || !tel){
-    mostrarError('error-cita','Necesitamos tu nombre y teléfono para confirmarte la cita.');
+  if (!nombre){
+    mostrarError('error-cita','Necesitamos tu nombre para confirmarte la cita.','f-nombre');
+    return;
+  }
+  if (!telefonoValido(tel)){
+    mostrarError('error-cita','Escribe tu teléfono a 10 dígitos, por favor. Es por donde te confirmamos.','f-tel');
     return;
   }
 
@@ -759,19 +1037,34 @@ document.getElementById('enviar-cita').addEventListener('click', function(){
     '\n¿Tienen lugar disponible?';
 
   enviarWhatsApp(msg);
+
+  /* Se cierra y se limpia para que, al volver de WhatsApp, el cliente no
+     encuentre el formulario lleno y lo mande una segunda vez. */
+  this.reset();
+  cerrarModales();
 });
 
 /* =========================================================
    ENVÍO: INFORMES DEL CURSO
    ========================================================= */
-document.getElementById('enviar-informes').addEventListener('click', function(){
+document.getElementById('form-informes').addEventListener('submit', function(e){
+  e.preventDefault();
+  limpiarErrores(this, 'error-informes');
+
   var nombre = document.getElementById('i-nombre').value.trim();
   var tel    = document.getElementById('i-tel').value.trim();
   var email  = document.getElementById('i-email').value.trim();
-  document.getElementById('error-informes').classList.remove('visible');
 
-  if (!nombre || !tel || !email){
-    mostrarError('error-informes','Faltan datos: necesitamos tu nombre, teléfono y correo para enviarte la información.');
+  if (!nombre){
+    mostrarError('error-informes','Necesitamos tu nombre para enviarte la información.','i-nombre');
+    return;
+  }
+  if (!telefonoValido(tel)){
+    mostrarError('error-informes','Escribe tu teléfono a 10 dígitos, por favor.','i-tel');
+    return;
+  }
+  if (!correoValido(email)){
+    mostrarError('error-informes','Revisa tu correo: parece que le falta algo.','i-email');
     return;
   }
 
@@ -798,6 +1091,9 @@ document.getElementById('enviar-informes').addEventListener('click', function(){
     (msj ? '• Pregunta: ' + msj + '\n' : '');
 
   enviarWhatsApp(texto);
+
+  this.reset();
+  cerrarModales();
 });
 </script>
 
